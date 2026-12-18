@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>取材・撮影企画書</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    color: #1a1a1a;
+    scroll-behavior: smooth;
+    counter-reset: pagenum;
+  }
+  section.slide {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 30px;
+    text-align: center;
+    background: #ffffff;
+    border-bottom: 4px solid #c81e2c;
+    counter-increment: pagenum;
+  }
+  section.slide::after {
+    content: counter(pagenum, decimal-leading-zero) " / 07";
+    position: absolute;
+    right: 20px;
+    bottom: 18px;
+    background: #000;
+    color: #fff;
+    font-weight: bold;
+    font-size: 0.75em;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .slide h1 { font-size: 1em; font-weight: normal; margin-bottom: 10px; color: #555; }
+  .slide h2 {
+    font-size: 1.3em;
+    font-weight: 900;
+    margin-bottom: 34px;
+    color: #fff;
+    background: #c81e2c;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 26px;
+    border: 2px solid #000;
+    border-radius: 999px;
+    box-shadow: 4px 4px 0 #000;
+    letter-spacing: 0.02em;
+  }
+  .slide h2::before { content: "▶"; font-size: 0.75em; }
+  .slide p.sub { font-size: 0.8em; color: #555; margin-bottom: 6px; }
+  .title-sub {
+    display: inline-block;
+    font-size: 1.8em;
+    font-weight: 900;
+    color: #fff;
+    background: #c81e2c;
+    padding: 14px 28px;
+    border: 3px solid #000;
+    border-radius: 12px;
+    box-shadow: 6px 6px 0 #000;
+    margin-bottom: 30px;
+    line-height: 1.4;
+  }
+
+  .channel-banner {
+    width: 100%;
+    max-width: 560px;
+    border-radius: 8px;
+    border: 2px solid #000;
+    box-shadow: 4px 4px 0 #000;
+    display: block;
+  }
+  .channel-logo {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #000;
+    margin-top: -42px;
+    margin-bottom: 20px;
+    background: #fff;
+  }
+
+  .greeting-text { max-width: 600px; text-align: left; }
+  .greeting-text p { font-size: 1em; line-height: 1.9; margin-bottom: 1.4em; }
+
+  .theme-intro { max-width: 600px; text-align: left; font-size: 0.95em; line-height: 1.8; margin-bottom: 1.2em; color: #333; }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 600px;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .feature-card {
+    background: #fff;
+    border: 2px solid #000;
+    border-top: 6px solid #c81e2c;
+    border-radius: 10px;
+    box-shadow: 4px 4px 0 #000;
+    padding: 18px 20px;
+    font-size: 0.95em;
+    color: #1a1a1a;
+    text-align: left;
+    line-height: 1.7;
+  }
+  .feature-card strong { color: #c81e2c; display: block; margin-bottom: 6px; font-weight: 900; }
+  .feature-card img {
+    width: 100%;
+    display: block;
+    margin-top: 12px;
+    border-radius: 6px;
+    border: 1px solid #000;
+  }
+  .photo-placeholder {
+    margin-top: 12px;
+    height: 120px;
+    border: 2px dashed #c81e2c;
+    border-radius: 6px;
+    background: #faf5f5;
+    color: #c81e2c;
+    font-weight: 900;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .thumb-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    max-width: 600px;
+    width: 100%;
+    margin-top: 20px;
+  }
+  .thumb-grid img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+    border: 2px solid #000;
+    box-shadow: 3px 3px 0 #000;
+  }
+
+  .closing-image {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 10px;
+    border: 3px solid #000;
+    box-shadow: 6px 6px 0 #000;
+    margin-top: 26px;
+    display: block;
+  }
+
+  .spec-table-wrap {
+    width: 100%;
+    max-width: 600px;
+    border: 2px solid #000;
+    border-radius: 10px;
+    box-shadow: 4px 4px 0 #000;
+    overflow: hidden;
+  }
+  .spec-table { width: 100%; border-collapse: collapse; background: #fff; }
+  .spec-table tr:not(:last-child) { border-bottom: 1px solid #000; }
+  .spec-table td { padding: 14px 16px; text-align: left; font-size: 0.95em; line-height: 1.6; color: #1a1a1a; }
+  .spec-table td:first-child { width: 130px; color: #fff; background: #c81e2c; font-weight: 900; vertical-align: top; white-space: nowrap; }
+
+  .steps-list { list-style: none; max-width: 600px; width: 100%; text-align: left; margin-top: 10px; }
+  .steps-list li {
+    counter-increment: step;
+    padding: 14px 0 14px 40px;
+    border-bottom: 1px solid #ccc;
+    font-size: 0.95em;
+    line-height: 1.7;
+    position: relative;
+  }
+  .steps-list li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #c81e2c;
+    color: #fff;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9em;
+  }
+  .steps-list { counter-reset: step; }
+  .closing-text { max-width: 600px; margin-top: 28px; font-size: 1em; color: #333; }
+  .fill { color: #c81e2c; font-weight: bold; border-bottom: 1px dashed #c81e2c; }
+</style>
+</head>
+<body>
+
+<section class="slide" id="slide1">
+  <img src="images/channel-banner.jpg" alt="清水社長のコレどうする？ 番組アートワーク" class="channel-banner">
+  <img src="images/channel-logo.jpg" alt="清水社長のコレどうする？ ロゴ" class="channel-logo">
+  <h1>取材協力のお願い</h1>
+  <p class="title-sub">清水社長のコレどうする？ 撮影企画書</p>
+  <p class="sub">提出日：<span class="fill">20XX年〇月〇日</span></p>
+  <p class="sub">宛先：<span class="fill">〇〇〇〇</span> 運営・管理ご担当者様</p>
+  <p class="sub">差出人：株式会社石井不動産『清水社長のコレどうする？』</p>
+</section>
+
+<section class="slide" id="slide2">
+  <h2>ご挨拶と本企画の目的</h2>
+  <div class="greeting-text">
+    <p>日頃より地域の暮らしと住まいに関わる事業を展開しております、株式会社石井不動産と申します。弊社では公式YouTubeチャンネル『清水社長のコレどうする？』を運営しており、不動産実務の視点に加え、グループ／社内の建設・施工の知見を交えながら、住まいや建築、地域のリアルな魅力を分かりやすく発信しています。</p>
+    <p>この度、<span class="fill">〇〇を記念した特別企画</span>として、<span class="fill">〔対象物件・施設の特徴〕</span>で知られる「<span class="fill">〇〇〇〇</span>」様へ伺い、<span class="fill">〔取材したいテーマ〕</span>に敬意を持って迫る取材・撮影<span class="fill">〔・宿泊等があれば記載〕</span>をご相談させていただきたく、本企画書を作成いたしました。</p>
+  </div>
+</section>
+
+<section class="slide" id="slide3">
+  <h2>企画のテーマ・切り口（煽りではなく「探究と敬意」）</h2>
+  <p class="theme-intro">インターネットやSNS上では、建物の外観や法規制・構造の特異性のみを切り取った刺激的な表現が見られることもありますが、当チャンネルでは単なる珍スポット紹介やゴシップ・煽り目的の撮影は一切行いません。</p>
+  <p class="theme-intro">以下の3つの視点から、建物とそこに息づく営みの価値を丁寧に伝えます。</p>
+  <div class="feature-grid">
+    <div class="feature-card"><strong>建築・施工の探究（建設・実務目線）</strong><span class="fill">〔対象物件ならではの構造・工夫〕</span>や維持管理のリアルを、建築・施工や不動産の現場を知る視点から敬意を持って紐解きます。
+      <div class="photo-placeholder">写真1</div></div>
+    <div class="feature-card"><strong>「生きている建築」としての暮らしと空気感</strong>実際に人が利用し、営みが続いている空間だからこそ生まれる独特の空気感や魅力を、ご利用者様・関係者様の生活に配慮しながら静かに記録します。
+      <div class="photo-placeholder">写真2</div></div>
+    <div class="feature-card"><strong><span class="fill">〔3つめの視点・任意〕</span></strong><span class="fill">〔民泊体験や特別な利用方法がある場合はここに記載〕</span>
+      <div class="photo-placeholder">写真3</div></div>
+  </div>
+</section>
+
+<section class="slide" id="slide4">
+  <h2>撮影・取材の概要（想定）</h2>
+  <div class="spec-table-wrap">
+  <table class="spec-table">
+    <tr><td>希望時期</td><td><span class="fill">20XX年〇月〇日〜〇月〇日（〇泊〇日想定 ※先方のご都合・シーズンに合わせ調整）</span></td></tr>
+    <tr><td>同行人数</td><td>最大<span class="fill">〇</span>名（出演・進行<span class="fill">〇</span>名、撮影・制作・同行スタッフ最大<span class="fill">〇</span>名）</td></tr>
+    <tr><td>宿泊希望</td><td><span class="fill">〔宿泊を伴う場合のみ記載〕</span>先方の民泊案内・料金規定に沿った形での宿泊利用を希望（空き状況・部屋割りは事前相談の上で決定）</td></tr>
+    <tr><td>見学・撮影時間帯</td><td>原則として見学案内時間（<span class="fill">〇:00〜〇:00</span>）および事前許可をいただいた範囲・時間帯にて実施</td></tr>
+  </table>
+  </div>
+</section>
+
+<section class="slide" id="slide5">
+  <h2>ルール厳守・プライバシー配慮のお約束</h2>
+  <p class="theme-intro">現在も人が生活・利用されている場であることを最優先とし、以下の事項を徹底いたします。</p>
+  <div class="feature-grid">
+    <div class="feature-card"><strong>無断撮影・立入りの禁止</strong>ご入居者様・関係者様の居室・プライベート空間への立ち入り、室内や私物の無断撮影・覗き込みは一切行いません。</div>
+    <div class="feature-card"><strong>撮影範囲の事前合意</strong>撮影可能なエリア（外観・屋上・許可を得た共用部など）および人物の映り込み配慮（顔出し・モザイク処理等）については、事前にご指示・合意いただいた範囲を厳守します。</div>
+    <div class="feature-card"><strong>音・動線・安全への配慮</strong>大掛かりな照明・機材の持ち込みや、関係者様・他のご利用者様のご迷惑となる大声・深夜早朝の音出しは行いません。階段・段差・狭所などでの安全管理も徹底します。</div>
+    <div class="feature-card"><strong>事前確認と公開前チェック</strong>必要に応じて、公開前に事実関係や表現・配慮事項の確認をご相談させていただくなど、誠実に対応いたします。</div>
+  </div>
+</section>
+
+<section class="slide" id="slide6">
+  <h2>チャンネル概要・実績（ご参考）</h2>
+  <img src="images/channel-banner.jpg" alt="清水社長のコレどうする？ 番組アートワーク" class="channel-banner" style="margin-bottom:24px;">
+  <div class="spec-table-wrap">
+  <table class="spec-table">
+    <tr><td>チャンネル名</td><td>『清水社長のコレどうする？』（株式会社石井不動産 公式YouTube）</td></tr>
+    <tr><td>チャンネルURL</td><td><a href="https://www.youtube.com/@shimizu_dousuru" target="_blank" rel="noopener" style="color:#c81e2c; font-weight:bold;">https://www.youtube.com/@shimizu_dousuru</a></td></tr>
+    <tr><td>主な視聴者層</td><td>愛知県（尾張・江南エリア周辺）を中心とする現役の住まい検討層（25〜54歳）から、シニア・資産保有層まで幅広く視聴されており、テレビでの家族・世帯視聴比率が高いことも特徴です。</td></tr>
+    <tr><td>チャンネルのトーン</td><td>物件のメリットだけでなく、注意点や現場のリアルも誠実に伝える落ち着いた掛け合い・解説スタイルを軸としています。</td></tr>
+  </table>
+  </div>
+  <div class="thumb-grid">
+    <img src="images/thumb-o_K40CfWc5A.jpg" alt="予算3000万円の土地探し回のサムネイル">
+    <img src="images/thumb-hVgstCIQwHk.jpg" alt="大型倉庫1980万円の回のサムネイル">
+  </div>
+</section>
+
+<section class="slide" id="slide7">
+  <h2>今後の進め方</h2>
+  <ol class="steps-list">
+    <li>本企画書をもとに、お問い合わせ窓口より取材・宿泊のご相談可否およびご希望日程をご連絡させていただきます。</li>
+    <li>撮影可能範囲や注意事項、宿泊条件について事前にお打ち合わせ・確認を行います。</li>
+    <li>現地にてルールを厳守のうえ取材・撮影を実施し、編集後、丁寧にご紹介いたします。</li>
+  </ol>
+  <p class="closing-text">お忙しいところ恐縮ですが、ご検討のほど何卒よろしくお願い申し上げます。</p>
+  <img src="images/thumb-_xT_PdHzc1c.jpg" alt="清水社長のコレどうする？ 公式OP" class="closing-image">
+</section>
+
+</body>
+</html>
